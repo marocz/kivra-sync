@@ -7,7 +7,10 @@ WORKDIR /app
 # (CI rebuilds weekly and fails on fixable HIGH/CRITICAL findings).
 RUN apt-get update && \
   apt-get upgrade -y && \
-  apt-get install -y --no-install-recommends ca-certificates weasyprint && \
+  # homelab: only the native libraries WeasyPrint needs, not Debian's
+  # weasyprint package (it drags in old, unused Python packages).
+  apt-get install -y --no-install-recommends ca-certificates \
+    libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /app/

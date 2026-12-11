@@ -51,6 +51,12 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Smoke test (CLI loads, WeasyPrint renders a PDF)
+        run: |
+          docker run --rm kivra-sync:scan --version
+          docker run --rm --entrypoint python kivra-sync:scan -c \
+            "from utils.pdf import *; from weasyprint import HTML; HTML(string='<p>Hej åäö</p>').write_pdf('/tmp/t.pdf'); print('pdf ok')"
+
       - name: Scan image (fail on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
