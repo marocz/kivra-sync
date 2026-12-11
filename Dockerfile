@@ -14,7 +14,12 @@ RUN apt-get update && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /app/
-RUN pip install --no-cache-dir -r requirements.txt
+# homelab: remove pip (and the bundled ensurepip wheels) once the app's
+# packages are in: they carry old vendored copies of urllib3, msgpack and
+# setuptools, and nothing needs pip at runtime.
+RUN pip install --no-cache-dir -r requirements.txt && \
+  python -m pip uninstall -y pip setuptools wheel 2>/dev/null; \
+  rm -rf /usr/local/lib/python3.13/ensurepip/_bundled /usr/local/bin/pip*
 
 # Copy the necessary files
 COPY kivra_sync.py /app/
