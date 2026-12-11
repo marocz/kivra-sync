@@ -1,0 +1,2 @@
+# homelab: CVE ids to accept, one per line, each with a comment saying why
+# and when to look again. Keep this empty unless a finding can't be fixed.

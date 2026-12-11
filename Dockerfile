@@ -3,7 +3,10 @@ FROM python:3.13-slim
 WORKDIR /app
 
 # Install dependencies
+# homelab: apt-get upgrade pulls Debian security fixes on every rebuild
+# (CI rebuilds weekly and fails on fixable HIGH/CRITICAL findings).
 RUN apt-get update && \
+  apt-get upgrade -y && \
   apt-get install -y --no-install-recommends ca-certificates weasyprint && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
 
@@ -22,8 +25,12 @@ COPY interaction/ /app/interaction/
 # Make scripts executable
 RUN chmod +x /app/kivra_sync.py
 
-# Create directories
-RUN mkdir -p /app/temp /data
+# Create directories. homelab: run as an unprivileged user; weasyprint
+# logs to ./weasyprint.log, so that file must be writable too.
+RUN useradd --uid 1000 --no-create-home --shell /usr/sbin/nologin kivra && \
+  mkdir -p /app/temp /data && touch /app/weasyprint.log && \
+  chown kivra:kivra /app/temp /data /app/weasyprint.log
+USER kivra
 
 ENV PYTHONUNBUFFERED=1
 
