@@ -39,6 +39,8 @@ RUN useradd --uid 1000 --no-create-home --shell /usr/sbin/nologin kivra && \
   mkdir -p /app/temp /data && touch /app/weasyprint.log && \
   chown kivra:kivra /app/temp /data /app/weasyprint.log
 USER kivra
+# homelab: the user has no home, so give fontconfig a writable cache dir.
+ENV XDG_CACHE_HOME=/tmp/.cache
 
 ENV PYTHONUNBUFFERED=1
 
