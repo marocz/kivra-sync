@@ -70,7 +70,7 @@ class PaperlessNgxStoreProvider(DocumentStoreProvider):
             # Create new tag if not found
             response = self.session.post(
                 f"{self.api_url}/tags/",
-                json={'name': tag_name},
+                json={'name': tag_name, 'owner': None},
                 headers={'Content-Type': 'application/json'}
             )
             
@@ -137,7 +137,7 @@ class PaperlessNgxStoreProvider(DocumentStoreProvider):
             logging.info(f"Creating new correspondent: {sender_name}")
             response = self.session.post(
                 f"{self.api_url}/correspondents/",
-                json={'name': sender_name, 'matching_algorithm': 6},
+                json={'name': sender_name, 'matching_algorithm': 6, 'owner': None},
                 headers={'Content-Type': 'application/json'}
             )
             
@@ -186,7 +186,7 @@ class PaperlessNgxStoreProvider(DocumentStoreProvider):
         # Create new document type if not found
         response = self.session.post(
             f"{self.api_url}/document_types/",
-            json={'name': paperless_type},
+            json={'name': paperless_type, 'owner': None},
             headers={'Content-Type': 'application/json'}
         )
         
